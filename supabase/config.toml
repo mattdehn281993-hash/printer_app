@@ -1,0 +1,25 @@
+
+[functions.portal-orders]
+enabled = true
+verify_jwt = true
+import_map = "./functions/portal-orders/deno.json"
+# Uncomment to specify a custom file path to the entrypoint.
+# Supported file extensions are: .ts, .js, .mjs, .jsx, .tsx
+entrypoint = "./functions/portal-orders/index.ts"
+# Specifies static files to be bundled with the function. Supports glob patterns.
+# For example, if you want to serve static HTML pages in your function:
+# static_files = [ "./functions/portal-orders/*.html" ]
+
+[functions.portal-printers]
+enabled = true
+verify_jwt = false
+import_map = "./functions/portal-printers/deno.json"
+entrypoint = "./functions/portal-printers/index.ts"
+# Note: JWT verification is handled manually in the function code to allow OPTIONS requests
+
+[functions.portal-creators]
+enabled = true
+verify_jwt = false
+import_map = "./functions/portal-creators/deno.json"
+entrypoint = "./functions/portal-creators/index.ts"
+# Note: JWT verification is handled manually in the function code to allow OPTIONS requests
